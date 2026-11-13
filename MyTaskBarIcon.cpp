@@ -41,6 +41,7 @@ void MyTaskBarIcon::ShowMainFrame() const
 {
     if (m_pMainFrame)
     {
+        m_pMainFrame->Restore();
         m_pMainFrame->Raise();
         m_pMainFrame->Show(true);
     }

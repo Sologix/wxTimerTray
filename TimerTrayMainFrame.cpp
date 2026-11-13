@@ -158,7 +158,7 @@ void TimerTrayMainFrame::StopTimer()
 	m_iconizeOnTimerTick = false;
 	if (m_pTaskBarIcon)
 	{
-		m_pTaskBarIcon->SetIcon(wxIcon(hourglass), wxString::Format(wxT("%02i:%02i:%02i"), m_hours, m_minutes, m_seconds));
+		m_pTaskBarIcon->SetIcon(wxIcon(hourglass), wxString::Format(wxT("%02ld:%02ld:%02ld"), m_hours, m_minutes, m_seconds));
 	}
 }
 
@@ -206,7 +206,11 @@ void TimerTrayMainFrame::TimerElapsed() const
 {
 	if (m_pTaskBarIcon)
 	{
+#ifdef __WXMSW__
 		m_pTaskBarIcon->ShowBalloon("TimerTray", "Countdown finished!");
+#else
+		
+#endif
 	}
 
 	wxSound::Play( "Alarm.wav" );
@@ -223,7 +227,7 @@ void TimerTrayMainFrame::ReloadTimer()
 
 void TimerTrayMainFrame::UpdateLabel() const
 {
-	m_countDownLbl->SetLabelText( wxString::Format( wxT( "%02i:%02i:%02i" ), m_hours, m_minutes, m_seconds ) );
+	m_countDownLbl->SetLabelText( wxString::Format( wxT( "%02ld:%02ld:%02ld" ), m_hours, m_minutes, m_seconds ) );
 }
 
 void TimerTrayMainFrame::UpdateNotificationToolTip() const
@@ -232,11 +236,11 @@ void TimerTrayMainFrame::UpdateNotificationToolTip() const
 	{
 		if (m_showIconInverted)
 		{
-			m_pTaskBarIcon->SetIcon(wxIcon(hourglass_inverted), wxString::Format(wxT("%02i:%02i:%02i"), m_hours, m_minutes, m_seconds));
+			m_pTaskBarIcon->SetIcon(wxIcon(hourglass_inverted), wxString::Format(wxT("%02ld:%02ld:%02ld"), m_hours, m_minutes, m_seconds));
 		}
 		else
 		{
-			m_pTaskBarIcon->SetIcon(wxIcon(hourglass), wxString::Format(wxT("%02i:%02i:%02i"), m_hours, m_minutes, m_seconds));
+			m_pTaskBarIcon->SetIcon(wxIcon(hourglass), wxString::Format(wxT("%02ld:%02ld:%02ld"), m_hours, m_minutes, m_seconds));
 		}
 	}
 }
