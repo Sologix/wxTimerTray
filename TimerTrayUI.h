@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////
-// C++ code generated with wxFormBuilder (version Oct 26 2018)
+// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6)
 // http://www.wxformbuilder.org/
 //
 // PLEASE DO *NOT* EDIT THIS FILE!
@@ -17,16 +17,15 @@
 #include <wx/settings.h>
 #include <wx/sizer.h>
 #include <wx/combobox.h>
+#include <wx/button.h>
 #include <wx/bitmap.h>
 #include <wx/image.h>
 #include <wx/icon.h>
-#include <wx/button.h>
 #include <wx/frame.h>
 #include <wx/statbmp.h>
 #include <wx/dialog.h>
 
 ///////////////////////////////////////////////////////////////////////////
-
 
 ///////////////////////////////////////////////////////////////////////////////
 /// Class MainFrame
@@ -45,7 +44,7 @@ class MainFrame : public wxFrame
 		wxStaticText* m_staticText4;
 		wxButton* m_startResetBtn;
 
-		// Virtual event handlers, overide them in your derived class
+		// Virtual event handlers, override them in your derived class
 		virtual void OnClose( wxCloseEvent& event ) { event.Skip(); }
 		virtual void OnHoursSelected( wxCommandEvent& event ) { event.Skip(); }
 		virtual void OnMinutesSelected( wxCommandEvent& event ) { event.Skip(); }
@@ -80,7 +79,26 @@ class AboutDlg : public wxDialog
 	public:
 
 		AboutDlg( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("About"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style = wxDEFAULT_DIALOG_STYLE );
+
 		~AboutDlg();
+
+};
+
+///////////////////////////////////////////////////////////////////////////////
+/// Class ElapsedDlg
+///////////////////////////////////////////////////////////////////////////////
+class ElapsedDlg : public wxDialog
+{
+	private:
+
+	protected:
+
+	public:
+		wxStaticText* m_countdownLbl;
+
+		ElapsedDlg( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("TimerTray"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style = wxDEFAULT_DIALOG_STYLE|wxSTAY_ON_TOP );
+
+		~ElapsedDlg();
 
 };
 

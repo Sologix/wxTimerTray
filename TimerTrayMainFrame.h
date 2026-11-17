@@ -38,7 +38,8 @@ class TimerTrayMainFrame : public MainFrame
 		void StopTimer();
 		void ToggleTimer();
 		bool Countdown();
-		void TimerElapsed() const;
+		void ShowElapsedDialog();
+		void TimerElapsed();
 		void ReloadTimer();
 		void UpdateLabel() const;
 		void UpdateNotificationToolTip() const;

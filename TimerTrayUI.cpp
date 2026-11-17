@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////
-// C++ code generated with wxFormBuilder (version Oct 26 2018)
+// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6)
 // http://www.wxformbuilder.org/
 //
 // PLEASE DO *NOT* EDIT THIS FILE!
@@ -177,5 +177,41 @@ AboutDlg::AboutDlg( wxWindow* parent, wxWindowID id, const wxString& title, cons
 }
 
 AboutDlg::~AboutDlg()
+{
+}
+
+ElapsedDlg::ElapsedDlg( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxDialog( parent, id, title, pos, size, style )
+{
+	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
+
+	wxBoxSizer* bSizer10;
+	bSizer10 = new wxBoxSizer( wxVERTICAL );
+
+	wxStaticText* m_staticText10;
+	m_staticText10 = new wxStaticText( this, wxID_ANY, wxT("Timer elapsed!"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText10->Wrap( -1 );
+	m_staticText10->SetFont( wxFont( 20, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD, false, wxEmptyString ) );
+	m_staticText10->SetForegroundColour( wxColour( 255, 0, 0 ) );
+
+	bSizer10->Add( m_staticText10, 0, wxALIGN_CENTER|wxALL, 15 );
+
+
+	bSizer10->Add( 0, 0, 1, wxEXPAND, 5 );
+
+	m_countdownLbl = new wxStaticText( this, wxID_ANY, wxT("00:00:00"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_countdownLbl->Wrap( -1 );
+	m_countdownLbl->SetFont( wxFont( 20, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD, false, wxEmptyString ) );
+
+	bSizer10->Add( m_countdownLbl, 0, wxALIGN_CENTER|wxALL, 10 );
+
+
+	this->SetSizer( bSizer10 );
+	this->Layout();
+	bSizer10->Fit( this );
+
+	this->Centre( wxBOTH );
+}
+
+ElapsedDlg::~ElapsedDlg()
 {
 }

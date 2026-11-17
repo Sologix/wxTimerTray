@@ -6,6 +6,7 @@
 #include <wx/event.h>
 #include <wx/sound.h>
 #include <wx/config.h>
+#include <wx/display.h>
 #include "TimerTrayMainFrame.h"
 #include "MyTaskbarIcon.h"
 #include "Images/hourglass.xpm"
@@ -202,16 +203,31 @@ bool TimerTrayMainFrame::Countdown()
 	return false;
 }
 
-void TimerTrayMainFrame::TimerElapsed() const
+void TimerTrayMainFrame::ShowElapsedDialog()
 {
-	if (m_pTaskBarIcon)
-	{
-#ifdef __WXMSW__
-		m_pTaskBarIcon->ShowBalloon("TimerTray", "Countdown finished!");
-#else
-		
-#endif
-	}
+	wxDisplay display(wxDisplay::GetFromWindow(this));
+	wxRect screen = display.GetClientArea();
+
+	long hours, minutes, seconds;
+	m_hoursCb->GetValue().ToLong(&hours);
+	m_minutesCb->GetValue().ToLong(&minutes);
+	m_secondsCb->GetValue().ToLong(&seconds);
+
+	auto dlg = new ElapsedDlg(this);
+
+	dlg->m_countdownLbl->SetLabel(wxString::Format("%02ldh%02ldm%02lds", hours, minutes, seconds));
+
+	dlg->SetIcon(wxIcon(hourglass));
+
+	wxPoint position(screen.GetWidth() - dlg->GetSize().GetWidth(), screen.GetHeight() - dlg->GetSize().GetHeight());
+	dlg->SetPosition(position);
+
+	dlg->Show();
+}
+
+void TimerTrayMainFrame::TimerElapsed()
+{
+	ShowElapsedDialog();
 
 	wxSound::Play( "Alarm.wav" );
 }
