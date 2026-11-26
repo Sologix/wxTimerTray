@@ -180,9 +180,10 @@ AboutDlg::~AboutDlg()
 {
 }
 
-ElapsedDlg::ElapsedDlg( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxDialog( parent, id, title, pos, size, style )
+ElapsedFrame::ElapsedFrame( wxWindow* parent, wxWindowID id, const wxString& title, const wxPoint& pos, const wxSize& size, long style ) : wxFrame( parent, id, title, pos, size, style )
 {
 	this->SetSizeHints( wxDefaultSize, wxDefaultSize );
+	this->SetBackgroundColour( wxSystemSettings::GetColour( wxSYS_COLOUR_3DLIGHT ) );
 
 	wxBoxSizer* bSizer10;
 	bSizer10 = new wxBoxSizer( wxVERTICAL );
@@ -212,6 +213,6 @@ ElapsedDlg::ElapsedDlg( wxWindow* parent, wxWindowID id, const wxString& title, 
 	this->Centre( wxBOTH );
 }
 
-ElapsedDlg::~ElapsedDlg()
+ElapsedFrame::~ElapsedFrame()
 {
 }

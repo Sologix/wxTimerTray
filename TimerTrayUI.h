@@ -85,9 +85,9 @@ class AboutDlg : public wxDialog
 };
 
 ///////////////////////////////////////////////////////////////////////////////
-/// Class ElapsedDlg
+/// Class ElapsedFrame
 ///////////////////////////////////////////////////////////////////////////////
-class ElapsedDlg : public wxDialog
+class ElapsedFrame : public wxFrame
 {
 	private:
 
@@ -96,9 +96,9 @@ class ElapsedDlg : public wxDialog
 	public:
 		wxStaticText* m_countdownLbl;
 
-		ElapsedDlg( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("TimerTray"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style = wxDEFAULT_DIALOG_STYLE|wxSTAY_ON_TOP );
+		ElapsedFrame( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = wxT("TimerTray"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( -1,-1 ), long style = wxCAPTION|wxCLOSE_BOX|wxFRAME_NO_TASKBAR|wxSTAY_ON_TOP|wxSYSTEM_MENU|wxTAB_TRAVERSAL );
 
-		~ElapsedDlg();
+		~ElapsedFrame();
 
 };
 

@@ -16,6 +16,13 @@ TimerTrayMainFrame::TimerTrayMainFrame( wxWindow* parent ) : MainFrame( parent )
 {
 	SetIcon(wxIcon(hourglass));
 
+#if defined(__WXGTK__) 
+	SetSize(340, 237);
+	m_hoursCb->SetSize(70, -1);
+	m_minutesCb->SetSize(70, -1);
+	m_secondsCb->SetSize(70, -1);
+#endif
+
 	m_pTimer = new wxTimer();
 	m_pTimer->SetOwner( this );
 	this->Connect( wxEVT_TIMER, wxTimerEventHandler( TimerTrayMainFrame::OnTimer ) );
@@ -213,7 +220,7 @@ void TimerTrayMainFrame::ShowElapsedDialog()
 	m_minutesCb->GetValue().ToLong(&minutes);
 	m_secondsCb->GetValue().ToLong(&seconds);
 
-	auto dlg = new ElapsedDlg(this);
+	auto dlg = new ElapsedFrame(this);
 
 	dlg->m_countdownLbl->SetLabel(wxString::Format("%02ldh%02ldm%02lds", hours, minutes, seconds));
 
