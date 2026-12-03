@@ -34,6 +34,7 @@
     <ClCompile Include="TimerTrayUI.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="timertray" />
     <None Include="UserInterface.fbp" />
   </ItemGroup>
   <ItemGroup>

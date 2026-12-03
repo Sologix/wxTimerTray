@@ -10,3 +10,4 @@ This is the latest version of TimerTray, the previous version was written in C# 
 
 [<img src="Windows.svg" style="display: block; margin: auto; padding: 20px;" alt="Download Windows installer" width=200/>](/Installer/Output/mysetup.exe?raw=true)
 [<img src="Tux.svg" style="display: block; margin: auto; padding: 20px;" alt="Download Linux binary (64-bit)" width=200/>](timertray?raw=true)
+[<img src="Macos.svg" style="display: block; margin: auto; padding: 20px;" alt="Download MacOS binary (64-bit)" width=200/>](timertray.app?raw=true)
