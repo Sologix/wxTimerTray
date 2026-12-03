@@ -41,6 +41,7 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="Convert binary to include.txt" />
+    <Text Include="How to build on Linux.txt" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>15.0</VCProjectVersion>

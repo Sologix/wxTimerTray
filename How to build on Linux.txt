@@ -1,0 +1,8 @@
+
+- download and install gcc compiler suite
+- download and build the wxWidgets 64-bit static library for Linux/GTK+ (note: 32-bit should also work)
+- run the following command in the terminal (in the directory where the source code is located):
+
+	g++ MyTaskBarIcon.cpp TimerTrayAboutDlg.cpp TimerTrayApp.cpp TimerTrayMainFrame.cpp TimerTrayUI.cpp `wx-config --libs --cxxflags` -O3 -o timertray
+
+- run the timertray excutable from the command line with "./timertray"
