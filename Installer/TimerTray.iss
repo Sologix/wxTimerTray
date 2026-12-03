@@ -2,7 +2,7 @@
 
 [Setup]
 AppName=TimerTray
-AppVerName=TimerTray Version 2.2
+AppVerName=TimerTray Version 2.3
 DefaultDirName={pf}\TimerTray
 DefaultGroupName=TimerTray
 UninstallDisplayIcon={app}\TimerTray.exe
@@ -12,7 +12,6 @@ WizardImageAlphaFormat=none
 
 [Files]
 Source: "TimerTray.exe"; DestDir: "{app}"
-Source: "Alarm.wav"; DestDir: "{app}"
 Source: "License.txt"; DestDir: "{app}"
 
 [Icons]

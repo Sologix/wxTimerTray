@@ -12,6 +12,7 @@ bool TimerTrayApp::OnInit()
     m_pChecker = new wxSingleInstanceChecker();
     if ( m_pChecker->IsAnotherRunning() == true)
     {
+        wxLogDebug("Another instance of TimerTray is already running");
         delete m_pChecker;
         m_pChecker = nullptr;
         return false;
