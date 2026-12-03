@@ -11,17 +11,11 @@
 #include "MyTaskbarIcon.h"
 #include "Images/hourglass.xpm"
 #include "Images/hourglass_inverted.xpm"
+#include "Alarm.h"
 
 TimerTrayMainFrame::TimerTrayMainFrame( wxWindow* parent ) : MainFrame( parent )
 {
 	SetIcon(wxIcon(hourglass));
-
-#if defined(__WXGTK__) 
-	SetSize(340, 237);
-	m_hoursCb->SetSize(70, -1);
-	m_minutesCb->SetSize(70, -1);
-	m_secondsCb->SetSize(70, -1);
-#endif
 
 	m_pTimer = new wxTimer();
 	m_pTimer->SetOwner( this );
@@ -34,6 +28,13 @@ TimerTrayMainFrame::TimerTrayMainFrame( wxWindow* parent ) : MainFrame( parent )
 	ReloadTimer();
 
 	CreateTaskBarIcon();
+
+#if defined(__WXGTK__) 
+	SetSize(340, 280);
+	m_hoursCb->SetSize(70, -1);
+	m_minutesCb->SetSize(70, -1);
+	m_secondsCb->SetSize(70, -1);
+#endif
 }
 
 TimerTrayMainFrame::~TimerTrayMainFrame()
@@ -236,7 +237,10 @@ void TimerTrayMainFrame::TimerElapsed()
 {
 	ShowElapsedDialog();
 
-	wxSound::Play( "Alarm.wav" );
+	if (wxSound(sizeof(Alarm_wav), Alarm_wav).Play() == false)
+	{
+		wxLogError("Could not play Alarm.wav file");
+	}
 }
 
 void TimerTrayMainFrame::ReloadTimer()

@@ -35,53 +35,53 @@ MainFrame::MainFrame( wxWindow* parent, wxWindowID id, const wxString& title, co
 
 	bSizer1->Add( bSizer2, 7, wxEXPAND, 0 );
 
-	wxBoxSizer* bSizer3;
-	bSizer3 = new wxBoxSizer( wxHORIZONTAL );
+	wxBoxSizer* m_comboboxSizer;
+	m_comboboxSizer = new wxBoxSizer( wxHORIZONTAL );
 
 	wxBoxSizer* bSizer4;
 	bSizer4 = new wxBoxSizer( wxVERTICAL );
 
 	m_hoursCb = new wxComboBox( this, wxID_ANY, wxT("0"), wxDefaultPosition, wxSize( 55,-1 ), 0, NULL, wxCB_READONLY );
-	bSizer4->Add( m_hoursCb, 0, wxALL, 5 );
+	bSizer4->Add( m_hoursCb, 0, wxALL|wxEXPAND, 5 );
 
 	m_staticText2 = new wxStaticText( this, wxID_ANY, wxT("Hours"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_staticText2->Wrap( -1 );
 	bSizer4->Add( m_staticText2, 0, wxEXPAND|wxLEFT, 5 );
 
 
-	bSizer3->Add( bSizer4, 1, wxEXPAND, 5 );
+	m_comboboxSizer->Add( bSizer4, 1, wxEXPAND, 5 );
 
 	wxBoxSizer* bSizer5;
 	bSizer5 = new wxBoxSizer( wxVERTICAL );
 
 	m_minutesCb = new wxComboBox( this, wxID_ANY, wxT("0"), wxDefaultPosition, wxSize( 55,-1 ), 0, NULL, wxCB_READONLY );
-	bSizer5->Add( m_minutesCb, 0, wxALL, 5 );
+	bSizer5->Add( m_minutesCb, 0, wxALL|wxEXPAND, 5 );
 
 	m_staticText3 = new wxStaticText( this, wxID_ANY, wxT("Minutes"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_staticText3->Wrap( -1 );
 	bSizer5->Add( m_staticText3, 0, wxEXPAND|wxLEFT, 5 );
 
 
-	bSizer3->Add( bSizer5, 1, wxEXPAND, 5 );
+	m_comboboxSizer->Add( bSizer5, 1, wxEXPAND, 5 );
 
 	wxBoxSizer* bSizer6;
 	bSizer6 = new wxBoxSizer( wxVERTICAL );
 
 	m_secondsCb = new wxComboBox( this, wxID_ANY, wxT("0"), wxDefaultPosition, wxSize( 55,-1 ), 0, NULL, wxCB_READONLY );
-	bSizer6->Add( m_secondsCb, 0, wxALL, 5 );
+	bSizer6->Add( m_secondsCb, 0, wxALL|wxEXPAND, 5 );
 
 	m_staticText4 = new wxStaticText( this, wxID_ANY, wxT("Seconds"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_staticText4->Wrap( -1 );
 	bSizer6->Add( m_staticText4, 0, wxEXPAND|wxLEFT, 5 );
 
 
-	bSizer3->Add( bSizer6, 1, wxEXPAND, 5 );
+	m_comboboxSizer->Add( bSizer6, 1, wxEXPAND, 5 );
 
 	m_startResetBtn = new wxButton( this, wxID_ANY, wxT("Start"), wxDefaultPosition, wxSize( 81,34 ), 0 );
-	bSizer3->Add( m_startResetBtn, 0, wxALL, 5 );
+	m_comboboxSizer->Add( m_startResetBtn, 0, wxALL, 5 );
 
 
-	bSizer1->Add( bSizer3, 0, wxEXPAND, 0 );
+	bSizer1->Add( m_comboboxSizer, 0, wxEXPAND, 0 );
 
 
 	this->SetSizer( bSizer1 );
@@ -133,7 +133,7 @@ AboutDlg::AboutDlg( wxWindow* parent, wxWindowID id, const wxString& title, cons
 
 	bSizer9->Add( m_staticText5, 0, wxALL|wxEXPAND, 5 );
 
-	m_staticText6 = new wxStaticText( this, wxID_ANY, wxT("(c) 2025 BigPilot"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText6 = new wxStaticText( this, wxID_ANY, wxT("(c) 2026 BigPilot"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_staticText6->Wrap( -1 );
 	m_staticText6->SetFont( wxFont( wxNORMAL_FONT->GetPointSize(), wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD, false, wxEmptyString ) );
 

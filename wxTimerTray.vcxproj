@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Alarm.h" />
     <ClInclude Include="MyTaskbarIcon.h" />
     <ClInclude Include="TimerTrayAboutDlg.h" />
     <ClInclude Include="TimerTrayApp.h" />
@@ -34,6 +35,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="UserInterface.fbp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="Alarm.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Convert binary to include.txt" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>15.0</VCProjectVersion>
